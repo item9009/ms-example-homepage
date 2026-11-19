@@ -1,0 +1,55 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"},"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group" style="margin-top:0"><!-- wp:group {"align":"full","className":"ms-hero ms-page-hero","textColor":"base","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull ms-hero ms-page-hero has-base-color has-text-color"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"ms-eyebrow"} -->
+<p class="ms-eyebrow">Newsroom</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"ms-hero__title"} -->
+<h1 class="wp-block-heading ms-hero__title">MS 뉴스룸</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"ms-hero__desc"} -->
+<p class="ms-hero__desc">보도자료, 제품 업데이트, 보안 위협 동향을 전해드립니다.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"ms-section","backgroundColor":"accent-5","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull ms-section has-accent-5-background-color has-background"><!-- wp:categories {"align":"wide","className":"ms-news-cats"} /-->
+
+<!-- wp:query {"queryId":21,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-query alignwide" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"className":"ms-card ms-news-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ms-card ms-news-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3"} /-->
+
+<!-- wp:post-terms {"term":"category","className":"ms-news-card__cat"} /-->
+
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+
+<!-- wp:post-excerpt {"excerptLength":28,"className":"ms-news-card__excerpt"} /-->
+
+<!-- wp:post-date {"className":"ms-news-card__date"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"arrow","layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} -->
+<!-- wp:query-pagination-previous {"label":"이전"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"다음"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>아직 등록된 소식이 없습니다.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
