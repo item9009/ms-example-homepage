@@ -501,3 +501,14 @@ add_action( 'init', 'ms_store_seed_news', 30 );
  * SEO tags (meta description, Open Graph, JSON-LD).
  */
 require_once get_theme_file_path( 'inc/seo.php' );
+
+/**
+ * Favicon and touch icon, used until a Site Icon is set in the Customizer.
+ */
+function ms_store_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	printf( "<link rel=\"icon\" type=\"image/svg+xml\" href=\"%s\">\n", esc_url( get_theme_file_uri( 'assets/images/favicon.svg' ) ) );
+}
+add_action( 'wp_head', 'ms_store_favicon', 2 );
