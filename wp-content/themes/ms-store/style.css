@@ -664,3 +664,434 @@ footer.wp-block-template-part {
 		transform: none;
 	}
 }
+
+/* ---------- CEO message / Vision ---------- */
+
+.ms-ceo__quote {
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+	line-height: 1.4;
+	font-weight: 800;
+	margin-top: 0;
+}
+
+.ms-ceo__sign {
+	margin-top: var(--wp--preset--spacing--40);
+	color: var(--wp--preset--color--accent-4);
+	line-height: 1.7;
+}
+
+.ms-ceo__sign strong {
+	color: var(--wp--preset--color--contrast);
+	font-size: 1.3rem;
+	letter-spacing: .2em;
+}
+
+.ms-ceo p {
+	line-height: 1.9;
+}
+
+.ms-vm {
+	background: var(--wp--preset--color--base);
+	border-radius: var(--ms-radius);
+	box-shadow: var(--ms-shadow);
+	padding: var(--wp--preset--spacing--40);
+	height: 100%;
+	box-sizing: border-box;
+}
+
+.ms-vm h3 {
+	margin-top: 0;
+}
+
+.ms-vm ul {
+	margin: 0;
+	padding-left: 1.2em;
+	line-height: 1.9;
+}
+
+.ms-vm li {
+	margin-bottom: .5em;
+}
+
+.ms-vm__desc {
+	display: inline-block;
+	font-size: .95em;
+	line-height: 1.5;
+	color: var(--wp--preset--color--accent-4);
+}
+
+.ms-vm,
+.ms-vm *,
+.ms-ceo,
+.ms-ceo * {
+	word-break: keep-all;
+	overflow-wrap: break-word;
+}
+
+/* ---------- Sub page hero ---------- */
+
+.ms-page-hero {
+	padding-top: clamp(64px, 8vw, 110px);
+	padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.ms-page-hero .ms-eyebrow {
+	color: var(--wp--preset--color--accent-1);
+}
+
+.ms-page-hero .ms-hero__title {
+	font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+
+/* ---------- Contact Form 7 ---------- */
+
+.ms-form-wrap {
+	margin-top: var(--wp--preset--spacing--50);
+	background: var(--wp--preset--color--base);
+	border-radius: var(--ms-radius);
+	box-shadow: var(--ms-shadow);
+	padding: clamp(24px, 4vw, 48px);
+	box-sizing: border-box;
+}
+
+.ms-form label {
+	display: block;
+	font-weight: 700;
+	margin-bottom: 1.1rem;
+}
+
+.ms-form__row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 1.5rem;
+}
+
+.ms-req {
+	color: #d4380d;
+}
+
+.ms-form .wpcf7-form-control-wrap {
+	display: block;
+	margin-top: .4rem;
+}
+
+.ms-form input[type="text"],
+.ms-form input[type="email"],
+.ms-form input[type="tel"],
+.ms-form select,
+.ms-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	font-weight: 400;
+	padding: .8rem 1rem;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: 12px;
+	background: var(--wp--preset--color--base);
+}
+
+.ms-form input:focus,
+.ms-form select:focus,
+.ms-form textarea:focus {
+	outline: 2px solid var(--wp--preset--color--accent-1);
+	border-color: var(--wp--preset--color--contrast);
+}
+
+.ms-form__agree {
+	font-size: .95rem;
+	color: var(--wp--preset--color--accent-4);
+}
+
+.ms-form__agree label {
+	display: inline;
+	font-weight: 400;
+}
+
+.ms-form__submit .wpcf7-submit {
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+	font-weight: 800;
+	border: 0;
+	border-radius: 999px;
+	padding: .9rem 2.4rem;
+	cursor: pointer;
+}
+
+.ms-form__submit .wpcf7-submit:hover {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--accent-1);
+}
+
+.ms-form-wrap .wpcf7-not-valid-tip {
+	color: #d4380d;
+	font-size: .9rem;
+	font-weight: 400;
+}
+
+.ms-form-wrap .wpcf7 form .wpcf7-response-output {
+	border-radius: 12px;
+	margin: 1.2rem 0 0;
+	padding: .9rem 1.2rem;
+}
+
+@media (max-width: 640px) {
+	.ms-form__row {
+		grid-template-columns: 1fr;
+	}
+}
+
+.ms-ph img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* ---------- Legal pages ---------- */
+
+.ms-legal {
+	line-height: 1.9;
+}
+
+.ms-legal h2 {
+	font-size: 1.3rem;
+	margin-top: 2.4rem;
+	padding-top: 1.4rem;
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.ms-legal ul {
+	padding-left: 1.3em;
+}
+
+.ms-legal__table table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: .95rem;
+}
+
+.ms-legal__table th,
+.ms-legal__table td {
+	border: 1px solid var(--wp--preset--color--accent-6);
+	padding: .7rem .9rem;
+	text-align: left;
+	vertical-align: top;
+}
+
+.ms-legal__table th {
+	background: var(--wp--preset--color--accent-5);
+}
+
+/* ---------- History / Certifications / Customers ---------- */
+
+.ms-timeline {
+	position: relative;
+	max-width: 900px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.ms-timeline::before {
+	content: "";
+	position: absolute;
+	left: 99px;
+	top: 8px;
+	bottom: 8px;
+	width: 2px;
+	background: var(--wp--preset--color--accent-6);
+}
+
+.ms-tl__row {
+	display: flex;
+	gap: 0;
+	align-items: flex-start;
+	padding: 1.1rem 0;
+}
+
+.ms-tl__year {
+	flex: 0 0 100px;
+	margin: 0;
+	font-size: 1.6rem;
+	font-weight: 800;
+	line-height: 1.3;
+}
+
+.ms-tl__body {
+	position: relative;
+	padding-left: 52px;
+}
+
+.ms-tl__body::before {
+	content: "";
+	position: absolute;
+	left: -9px;
+	top: .55rem;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent-1);
+	border: 3px solid var(--wp--preset--color--base);
+	box-shadow: 0 0 0 2px var(--wp--preset--color--accent-1);
+}
+
+.ms-tl__title {
+	margin: 0;
+	font-weight: 800;
+	font-size: 1.15rem;
+}
+
+.ms-tl__desc {
+	margin: .25rem 0 0;
+	color: var(--wp--preset--color--accent-4);
+}
+
+.ms-cert {
+	background: var(--wp--preset--color--base);
+	border-radius: var(--ms-radius);
+	box-shadow: var(--ms-shadow);
+	padding: var(--wp--preset--spacing--40);
+	box-sizing: border-box;
+}
+
+.ms-cert__badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 64px;
+	height: 64px;
+	margin: 0 0 1rem;
+	padding: 0 .8rem;
+	box-sizing: border-box;
+	border-radius: 50%;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--accent-1);
+	font-weight: 800;
+	letter-spacing: .04em;
+}
+
+.ms-cert__name {
+	margin: 0 0 .4rem;
+	font-size: 1.15rem;
+}
+
+.ms-logo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 88px;
+	border: 1px dashed var(--wp--preset--color--accent-6);
+	border-radius: 14px;
+	background: var(--wp--preset--color--accent-5);
+	color: var(--wp--preset--color--accent-4);
+	font-weight: 700;
+	letter-spacing: .08em;
+	font-size: .85rem;
+}
+
+.ms-logo p {
+	margin: 0;
+}
+
+@media (max-width: 640px) {
+	.ms-timeline::before {
+		left: 59px;
+	}
+
+	.ms-tl__year {
+		flex-basis: 60px;
+		font-size: 1.2rem;
+	}
+
+	.ms-tl__body {
+		padding-left: 32px;
+	}
+}
+
+/* ---------- Product detail ---------- */
+
+.ms-pd-hero .ms-eyebrow a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ms-pd-title {
+	margin: 1.2rem 0 .8rem;
+	font-size: clamp(1.15rem, 2vw, 1.5rem);
+	font-weight: 800;
+	line-height: 1.5;
+	color: var(--wp--preset--color--accent-1);
+}
+
+.ms-pd-image {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--ms-radius);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.ms-vm-grid > .ms-vm {
+	height: auto;
+}
+
+.ms-spec table {
+	width: 100%;
+}
+
+.ms-spec th {
+	width: 28%;
+	white-space: nowrap;
+}
+
+.ms-more {
+	margin-top: 1rem;
+	font-weight: 800;
+}
+
+.ms-more a {
+	text-decoration: none;
+}
+
+.ms-menu-name a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ms-menu-name a:hover {
+	text-decoration: underline;
+}
+
+.ms-pd-others__links {
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+.ms-pd-others__links a {
+	text-decoration: none;
+}
+
+@media (max-width: 781px) {
+	.ms-pd-hero {
+		gap: 2rem;
+	}
+
+	.ms-spec th {
+		white-space: normal;
+		width: 36%;
+	}
+}
+
+.ms-news-card,
+.ms-news-card *,
+.ms-pd-hero,
+.ms-pd-hero *,
+.ms-card__body,
+.ms-card__body *,
+.ms-company,
+.ms-company *,
+.ms-cert,
+.ms-cert * {
+	word-break: keep-all;
+	overflow-wrap: break-word;
+}

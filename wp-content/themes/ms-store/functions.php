@@ -18,10 +18,10 @@ if ( ! defined( 'MS_STORE_KAKAO_MAP_APP_KEY' ) ) {
 }
 
 /**
- * Loads the Kakao Maps API and renders every `.ms-map` element on the front page.
+ * Loads the Kakao Maps API and renders every `.ms-map` element on the contact page.
  */
 function ms_store_kakao_map_script() {
-	if ( ! is_front_page() ) {
+	if ( ! is_page( 'contact' ) ) {
 		return;
 	}
 
@@ -135,3 +135,38 @@ function ms_store_reveal_script() {
 	<?php
 }
 add_action( 'wp_head', 'ms_store_reveal_script' );
+
+/**
+ * Creates the pages that the theme's page-{slug}.html templates belong to.
+ * Their content comes from the templates, so the pages are created empty.
+ * Runs once per $version; bump it to create pages added in later releases.
+ */
+function ms_store_create_pages() {
+	$version = '1';
+	if ( get_option( 'ms_store_pages_version' ) === $version ) {
+		return;
+	}
+
+	$pages = array(
+		'about'     => '회사소개',
+		'solutions' => '솔루션',
+		'contact'   => '문의 · 오시는 길',
+	);
+
+	foreach ( $pages as $slug => $title ) {
+		if ( get_page_by_path( $slug ) ) {
+			continue;
+		}
+		wp_insert_post(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+				'post_name'   => $slug,
+				'post_title'  => $title,
+			)
+		);
+	}
+
+	update_option( 'ms_store_pages_version', $version );
+}
+add_action( 'init', 'ms_store_create_pages' );
