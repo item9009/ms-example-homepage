@@ -142,7 +142,7 @@ add_action( 'wp_head', 'ms_store_reveal_script' );
  * Runs once per $version; bump it to create pages added in later releases.
  */
 function ms_store_create_pages() {
-	$version = '2';
+	$version = '3';
 	if ( get_option( 'ms_store_pages_version' ) === $version ) {
 		return;
 	}
@@ -153,6 +153,13 @@ function ms_store_create_pages() {
 		'contact'   => '문의 · 오시는 길',
 		'privacy'   => '개인정보처리방침',
 		'terms'     => '이용약관',
+	);
+
+	$products = array(
+		'edr'         => 'MS Shield EDR',
+		'gate'        => 'MS Gate',
+		'vault'       => 'MS Vault',
+		'cloud-guard' => 'MS Cloud Guard',
 	);
 
 	foreach ( $pages as $slug => $title ) {
@@ -167,6 +174,25 @@ function ms_store_create_pages() {
 				'post_title'  => $title,
 			)
 		);
+	}
+
+	// Product detail pages live under /solutions/.
+	$parent = get_page_by_path( 'solutions' );
+	if ( $parent ) {
+		foreach ( $products as $slug => $title ) {
+			if ( get_page_by_path( 'solutions/' . $slug ) ) {
+				continue;
+			}
+			wp_insert_post(
+				array(
+					'post_type'   => 'page',
+					'post_status' => 'publish',
+					'post_name'   => $slug,
+					'post_title'  => $title,
+					'post_parent' => $parent->ID,
+				)
+			);
+		}
 	}
 
 	update_option( 'ms_store_pages_version', $version );
