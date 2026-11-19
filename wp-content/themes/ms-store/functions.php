@@ -270,3 +270,233 @@ function ms_store_contact_form_shortcode() {
 	return do_shortcode( '[contact-form-7 id="' . $id . '"]' );
 }
 add_shortcode( 'ms_contact_form', 'ms_store_contact_form_shortcode' );
+
+/**
+ * Seeds sample newsroom posts, on local development sites only (*.local hosts).
+ * Replace them with real articles; nothing is created on a production domain.
+ */
+function ms_store_seed_news() {
+	$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( '.local' !== substr( $host, -6 ) || get_option( 'ms_store_news_seeded' ) ) {
+		return;
+	}
+
+	$posts = array(
+		array(
+			'title'   => 'MS COMPANY, 차세대 엔드포인트 보안 플랫폼 ‘MS Shield 5.0’ 출시',
+			'cat'     => '보도자료',
+			'date'    => '2026-11-12 10:00:00',
+			'excerpt' => 'AI 기반 행위 분석과 자동 대응을 강화한 MS Shield 5.0을 공개했습니다.',
+			'content' => '<!-- wp:paragraph -->
+<p>MS COMPANY(대표이사 한민수)는 엔드포인트 탐지·대응(EDR) 솔루션의 새로운 버전인 ‘MS Shield 5.0’을 정식 출시했다고 밝혔다.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">주요 개선 사항</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>AI 기반 행위 분석으로 알려지지 않은 위협 탐지율 향상</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>랜섬웨어 차단과 암호화된 파일 자동 복구 기능 강화</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>관리 콘솔 개편과 위협 헌팅 검색 속도 개선</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>에이전트 경량화로 단말 자원 사용량 감소</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>회사 관계자는 “고객이 보안 운영에 쏟는 시간을 줄이고, 위협에는 더 빠르게 대응할 수 있도록 제품을 개선했다”며 “앞으로도 현장의 목소리를 반영해 제품을 발전시키겠다”고 말했다.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>제품에 대한 자세한 내용은 MS Shield EDR 소개 페이지에서 확인할 수 있으며, 시연과 도입 상담은 문의 페이지를 통해 신청할 수 있다.</p>
+<!-- /wp:paragraph -->',
+		),
+		array(
+			'title'   => 'MS Gate 정기 업데이트: 암호화 트래픽 검사 성능 개선',
+			'cat'     => '제품 업데이트',
+			'date'    => '2026-10-28 09:30:00',
+			'excerpt' => 'SSL 복호화 검사 성능과 정책 관리 편의성을 개선한 업데이트를 안내드립니다.',
+			'content' => '<!-- wp:paragraph -->
+<p>MS Gate 차세대 방화벽의 정기 업데이트를 배포합니다. 이번 업데이트는 암호화 트래픽 검사 성능과 정책 관리 편의성에 초점을 맞췄습니다.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">업데이트 내용</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>SSL 복호화 검사 처리 성능 개선</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>애플리케이션 식별 시그니처 추가</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>정책 일괄 편집 및 변경 이력 조회 기능 추가</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>중앙 관리 콘솔 UI 개선</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">적용 방법</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>현재 MS Gate를 사용 중인 고객은 관리 콘솔의 업데이트 메뉴에서 새 버전을 내려받아 적용할 수 있습니다. 적용 전에 설정을 백업하시길 권장하며, 자세한 절차는 기술지원 센터로 문의해 주세요.</p>
+<!-- /wp:paragraph -->',
+		),
+		array(
+			'title'   => '[보안 동향] 공급망 공격과 랜섬웨어, 기업이 지금 점검해야 할 5가지',
+			'cat'     => '보안 동향',
+			'date'    => '2026-10-15 14:00:00',
+			'excerpt' => '최근 증가하는 공급망 공격과 랜섬웨어에 대응하기 위한 핵심 점검 항목을 정리했습니다.',
+			'content' => '<!-- wp:paragraph -->
+<p>최근 협력사나 소프트웨어 업데이트 경로를 노린 공급망 공격과 랜섬웨어 피해가 꾸준히 늘고 있습니다. MS 시큐리티랩이 기업에서 우선 점검해야 할 항목을 정리했습니다.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">지금 점검해야 할 5가지</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>외부에 노출된 자산과 원격 접속 경로 점검</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>핵심 시스템의 최신 보안 패치 적용 여부</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>관리자 계정의 다중 인증(MFA) 적용</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>백업의 분리 보관과 복구 훈련</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>엔드포인트 이상 행위 탐지 및 대응 체계</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>사고는 예방이 가장 중요하지만, 완벽한 예방은 어렵습니다. 탐지와 대응, 복구 체계를 함께 갖추는 것이 피해를 최소화하는 방법입니다.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>자사 환경의 점검이 필요하다면 무료 보안 진단을 신청해 보세요.</p>
+<!-- /wp:paragraph -->',
+		),
+		array(
+			'title'   => 'MS 컨설팅, ISMS-P 인증 준비 가이드 공개',
+			'cat'     => '보도자료',
+			'date'    => '2026-09-30 11:00:00',
+			'excerpt' => '처음 인증을 준비하는 기업을 위한 단계별 가이드를 공개했습니다.',
+			'content' => '<!-- wp:paragraph -->
+<p>MS 컨설팅이 ISMS-P 인증을 처음 준비하는 기업을 위한 단계별 가이드를 공개했다. 인증 범위 설정부터 증적 자료 준비, 심사 대응까지 실무에서 자주 막히는 부분을 정리했다.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">가이드 구성</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>인증 범위 설정과 위험 평가 방법</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>관리체계 수립 및 운영 증적 준비</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>개인정보 처리 단계별 보호 조치</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>심사 대응과 사후 관리</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>인증 준비 과정의 컨설팅이 필요한 기업은 MS 컨설팅에 문의할 수 있다.</p>
+<!-- /wp:paragraph -->',
+		),
+		array(
+			'title'   => 'MS 아카데미, 하반기 화이트해커 양성 과정 모집',
+			'cat'     => '보도자료',
+			'date'    => '2026-09-10 09:00:00',
+			'excerpt' => '실습 중심의 화이트해커 양성 과정과 임직원 보안 인식 교육 과정을 모집합니다.',
+			'content' => '<!-- wp:paragraph -->
+<p>MS 아카데미가 2026년 하반기 화이트해커 양성 과정의 수강생을 모집한다. 이론 중심이 아닌 실제 환경과 유사한 실습 위주로 진행한다.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">과정 안내</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>모의해킹 기초와 웹·네트워크 취약점 진단 실습</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>침해사고 분석 및 대응 실무</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>임직원 대상 보안 인식 교육(기업 단체 신청 가능)</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>교육 일정과 수강 신청은 문의 페이지를 통해 안내받을 수 있다.</p>
+<!-- /wp:paragraph -->',
+		),
+	);
+
+	foreach ( $posts as $post ) {
+		if ( get_posts( array( 'title' => $post['title'], 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1 ) ) ) {
+			continue;
+		}
+		$term = term_exists( $post['cat'], 'category' );
+		if ( ! $term ) {
+			$term = wp_insert_term( $post['cat'], 'category' );
+		}
+		wp_insert_post(
+			array(
+				'post_type'     => 'post',
+				'post_status'   => 'publish',
+				'post_title'    => $post['title'],
+				'post_excerpt'  => $post['excerpt'],
+				'post_content'  => $post['content'],
+				'post_date'     => $post['date'],
+				'post_category' => is_wp_error( $term ) ? array() : array( (int) $term['term_id'] ),
+			)
+		);
+	}
+
+	update_option( 'ms_store_news_seeded', 1 );
+}
+add_action( 'init', 'ms_store_seed_news', 30 );
+
+/**
+ * SEO tags (meta description, Open Graph, JSON-LD).
+ */
+require_once get_theme_file_path( 'inc/seo.php' );
