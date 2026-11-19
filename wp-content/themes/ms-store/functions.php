@@ -142,7 +142,7 @@ add_action( 'wp_head', 'ms_store_reveal_script' );
  * Runs once per $version; bump it to create pages added in later releases.
  */
 function ms_store_create_pages() {
-	$version = '1';
+	$version = '2';
 	if ( get_option( 'ms_store_pages_version' ) === $version ) {
 		return;
 	}
@@ -151,6 +151,8 @@ function ms_store_create_pages() {
 		'about'     => '회사소개',
 		'solutions' => '솔루션',
 		'contact'   => '문의 · 오시는 길',
+		'privacy'   => '개인정보처리방침',
+		'terms'     => '이용약관',
 	);
 
 	foreach ( $pages as $slug => $title ) {
