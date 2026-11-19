@@ -198,3 +198,75 @@ function ms_store_create_pages() {
 	update_option( 'ms_store_pages_version', $version );
 }
 add_action( 'init', 'ms_store_create_pages' );
+
+/**
+ * Creates the inquiry form once Contact Form 7 is active.
+ * The form id is stored in the `ms_store_cf7_id` option.
+ */
+function ms_store_create_contact_form() {
+	if ( ! class_exists( 'WPCF7_ContactForm' ) ) {
+		return;
+	}
+
+	$saved = (int) get_option( 'ms_store_cf7_id' );
+	if ( $saved && get_post( $saved ) && 'wpcf7_contact_form' === get_post_type( $saved ) ) {
+		return;
+	}
+
+	$form_markup = <<<'FORM'
+<div class="ms-form">
+<div class="ms-form__row">
+<label>이름 <span class="ms-req">*</span>
+[text* your-name autocomplete:name placeholder "홍길동"]</label>
+<label>회사명 <span class="ms-req">*</span>
+[text* your-company autocomplete:organization placeholder "회사명"]</label>
+</div>
+<div class="ms-form__row">
+<label>이메일 <span class="ms-req">*</span>
+[email* your-email autocomplete:email placeholder "name@company.com"]</label>
+<label>연락처 <span class="ms-req">*</span>
+[tel* your-tel autocomplete:tel placeholder "010-0000-0000"]</label>
+</div>
+<label>문의 유형
+[select your-type "도입 상담" "무료 보안 진단" "제품 문의" "기술 지원" "제휴 문의" "기타"]</label>
+<label>문의 내용 <span class="ms-req">*</span>
+[textarea* your-message x6 placeholder "문의하실 내용을 자유롭게 작성해 주세요."]</label>
+<p class="ms-form__agree">[acceptance your-agree] 개인정보 수집 및 이용에 동의합니다. (수집 항목: 이름, 회사명, 이메일, 연락처 / 이용 목적: 문의 응대)[/acceptance]</p>
+<p class="ms-form__submit">[submit "문의 보내기"]</p>
+</div>
+FORM;
+
+	$mail_body = "회사명: [your-company]\n이름: [your-name]\n이메일: [your-email]\n연락처: [your-tel]\n문의 유형: [your-type]\n\n문의 내용:\n[your-message]\n\n-- \n이 메일은 [_site_title] ([_site_url]) 문의 폼에서 발송되었습니다.";
+
+	$form  = WPCF7_ContactForm::get_template( array( 'title' => '도입 문의' ) );
+	$props = $form->get_properties();
+
+	$props['form']                = $form_markup;
+	$props['mail']['subject']     = '[_site_title] 문의: [your-company] [your-name]';
+	$props['mail']['body']        = $mail_body;
+	$props['mail']['additional_headers'] = 'Reply-To: [your-email]';
+	$props['messages']['mail_sent_ok']          = '문의가 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.';
+	$props['messages']['mail_sent_ng']          = '메시지를 보내지 못했습니다. 잠시 후 다시 시도하거나 전화로 문의해 주세요.';
+	$props['messages']['validation_error']      = '입력하신 내용을 다시 확인해 주세요.';
+	$props['messages']['accept_terms']          = '개인정보 수집 및 이용에 동의해 주세요.';
+	$props['messages']['invalid_required']      = '필수 입력 항목입니다.';
+	$props['messages']['invalid_email']         = '올바른 이메일 주소를 입력해 주세요.';
+	$props['messages']['invalid_tel']           = '올바른 연락처를 입력해 주세요.';
+	$form->set_properties( $props );
+	$form->save();
+
+	update_option( 'ms_store_cf7_id', (int) $form->id() );
+}
+add_action( 'init', 'ms_store_create_contact_form', 20 );
+
+/**
+ * [ms_contact_form] — renders the inquiry form created above.
+ */
+function ms_store_contact_form_shortcode() {
+	$id = (int) get_option( 'ms_store_cf7_id' );
+	if ( ! $id || ! shortcode_exists( 'contact-form-7' ) ) {
+		return '<p class="ms-form__notice">문의 폼을 준비 중입니다. 아래 연락처로 문의해 주세요.</p>';
+	}
+	return do_shortcode( '[contact-form-7 id="' . $id . '"]' );
+}
+add_shortcode( 'ms_contact_form', 'ms_store_contact_form_shortcode' );
