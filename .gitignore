@@ -13,3 +13,6 @@ wp-content/upgrade/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# 불필요한 플러그인 (WP Mail SMTP 설치 시 딸려옴)
+wp-content/plugins/wpforms-lite/
