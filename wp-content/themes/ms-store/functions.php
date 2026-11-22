@@ -262,6 +262,26 @@ FORM;
 add_action( 'init', 'ms_store_create_contact_form', 20 );
 
 /**
+ * Inquiry mail routing for the form created above (applies to existing forms too).
+ * - Sender / recipient: the company address (must match the WP Mail SMTP Gmail account).
+ * - Reply-To: the address the visitor typed into the form.
+ */
+function ms_store_contact_form_mail_routing( $properties, $form ) {
+	if ( is_admin() || (int) $form->id() !== (int) get_option( 'ms_store_cf7_id' ) ) {
+		return $properties;
+	}
+
+	$company = 'alstn6349@gmail.com';
+
+	$properties['mail']['sender']             = '[_site_title] <' . $company . '>';
+	$properties['mail']['recipient']          = $company;
+	$properties['mail']['additional_headers'] = 'Reply-To: [your-name] <[your-email]>';
+
+	return $properties;
+}
+add_filter( 'wpcf7_contact_form_properties', 'ms_store_contact_form_mail_routing', 10, 2 );
+
+/**
  * [ms_contact_form] — renders the inquiry form created above.
  */
 function ms_store_contact_form_shortcode() {
