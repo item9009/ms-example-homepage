@@ -137,6 +137,68 @@ function ms_store_reveal_script() {
 add_action( 'wp_head', 'ms_store_reveal_script' );
 
 /**
+ * Count-up for `.ms-stat__num` values such as "1,200+", and a compact sticky
+ * header once the page is scrolled. Both are skipped for reduced-motion users
+ * where they would animate.
+ */
+function ms_store_motion_script() {
+	?>
+	<script>
+	( function () {
+		document.addEventListener( 'DOMContentLoaded', function () {
+			var header = document.querySelector( 'header.wp-block-template-part' );
+			if ( header ) {
+				var onScroll = function () {
+					header.classList.toggle( 'is-scrolled', window.scrollY > 10 );
+				};
+				window.addEventListener( 'scroll', onScroll, { passive: true } );
+				onScroll();
+			}
+
+			if ( ! ( 'IntersectionObserver' in window ) || window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+				return;
+			}
+
+			var counter = new IntersectionObserver( function ( entries ) {
+				entries.forEach( function ( entry ) {
+					if ( ! entry.isIntersecting ) {
+						return;
+					}
+					counter.unobserve( entry.target );
+					var el = entry.target;
+					var target = parseInt( el.dataset.target, 10 );
+					var start = null;
+					var step = function ( now ) {
+						start = start || now;
+						var p = Math.min( ( now - start ) / 1400, 1 );
+						var eased = 1 - Math.pow( 1 - p, 3 );
+						el.textContent = Math.round( target * eased ).toLocaleString( 'en-US' ) + el.dataset.suffix;
+						if ( p < 1 ) {
+							requestAnimationFrame( step );
+						}
+					};
+					requestAnimationFrame( step );
+				} );
+			}, { threshold: 0.5 } );
+
+			document.querySelectorAll( '.ms-stat__num' ).forEach( function ( el ) {
+				var m = el.textContent.trim().match( /^([\d,]+)(\+|%|명|개|건|곳)?$/ );
+				if ( ! m ) {
+					return;
+				}
+				el.dataset.target = m[1].replace( /,/g, '' );
+				el.dataset.suffix = m[2] || '';
+				el.textContent = '0' + el.dataset.suffix;
+				counter.observe( el );
+			} );
+		} );
+	} )();
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'ms_store_motion_script' );
+
+/**
  * Creates the pages that the theme's page-{slug}.html templates belong to.
  * Their content comes from the templates, so the pages are created empty.
  * Runs once per $version; bump it to create pages added in later releases.
