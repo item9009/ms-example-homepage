@@ -39,8 +39,9 @@ function ms_store_page_descriptions() {
 		'gate'        => 'MS Gate는 애플리케이션 단위 제어와 침입 방지로 내부망을 안전하게 지키는 차세대 방화벽입니다.',
 		'vault'       => 'MS Vault는 문서 암호화와 반출 통제로 개인정보와 기밀 유출을 막는 데이터 유출 방지(DLP) 솔루션입니다.',
 		'cloud-guard' => 'MS Cloud Guard는 AWS·Azure·GCP의 설정 오류와 취약점을 자동으로 점검하는 클라우드 보안 솔루션입니다.',
-		'contact'     => 'MS COMPANY 본사 위치와 연락처를 안내하고, 도입 상담 및 기술 문의를 접수합니다.',
+		'contact'     => 'MS COMPANY 본사 위치와 연락처를 안내하고, 도입 문의 및 기술 문의를 접수합니다.',
 		'news'        => 'MS COMPANY의 보도자료, 제품 업데이트, 보안 위협 동향 등 최신 소식을 전해드립니다.',
+		'ethics'      => 'MS COMPANY의 윤리강령과 실천 원칙, 윤리경영 제보 채널을 안내합니다.',
 		'privacy'     => 'MS COMPANY의 개인정보처리방침입니다.',
 		'terms'       => 'MS COMPANY 웹사이트 이용약관입니다.',
 	);

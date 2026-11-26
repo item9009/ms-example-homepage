@@ -344,6 +344,39 @@ function ms_store_contact_form_mail_routing( $properties, $form ) {
 add_filter( 'wpcf7_contact_form_properties', 'ms_store_contact_form_mail_routing', 10, 2 );
 
 /**
+ * Spam trap for the inquiry form: a hidden field that real visitors never fill in.
+ * Bots that auto-fill every input are rejected by CF7 as spam.
+ */
+function ms_store_honeypot_field( $html ) {
+	$id = (int) get_option( 'ms_store_cf7_id' );
+	$form = function_exists( 'wpcf7_get_current_contact_form' ) ? wpcf7_get_current_contact_form() : null;
+	if ( ! $form || (int) $form->id() !== $id ) {
+		return $html;
+	}
+	$trap = '<div class="ms-hp" aria-hidden="true" style="position:absolute;left:-9999px;height:0;overflow:hidden;">'
+		. '<label>웹사이트 <input type="text" name="ms-website" value="" tabindex="-1" autocomplete="off"></label></div>';
+	return $html . $trap;
+}
+add_filter( 'wpcf7_form_elements', 'ms_store_honeypot_field' );
+
+function ms_store_honeypot_check( $spam, $submission = null ) {
+	if ( $spam ) {
+		return $spam;
+	}
+	$submission = $submission ? $submission : WPCF7_Submission::get_instance();
+	if ( ! $submission ) {
+		return $spam;
+	}
+	$id   = (int) get_option( 'ms_store_cf7_id' );
+	$form = $submission->get_contact_form();
+	if ( $form && (int) $form->id() === $id && '' !== trim( (string) $submission->get_posted_data( 'ms-website' ) ) ) {
+		return true;
+	}
+	return $spam;
+}
+add_filter( 'wpcf7_spam', 'ms_store_honeypot_check', 10, 2 );
+
+/**
  * [ms_contact_form] — renders the inquiry form created above.
  */
 function ms_store_contact_form_shortcode() {
