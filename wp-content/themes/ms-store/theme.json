@@ -14,37 +14,37 @@
 					"slug": "base"
 				},
 				{
-					"color": "#1E1A17",
+					"color": "#0B1F3A",
 					"name": "Contrast",
 					"slug": "contrast"
 				},
 				{
-					"color": "#FFD000",
-					"name": "Yellow",
+					"color": "#3B9EFF",
+					"name": "Blue",
 					"slug": "accent-1"
 				},
 				{
-					"color": "#FFF6D6",
-					"name": "Cream",
+					"color": "#E8F2FF",
+					"name": "Light Blue",
 					"slug": "accent-2"
 				},
 				{
-					"color": "#5A3A22",
-					"name": "Brown",
+					"color": "#1558C0",
+					"name": "Deep Blue",
 					"slug": "accent-3"
 				},
 				{
-					"color": "#6B625A",
+					"color": "#5B6B7F",
 					"name": "Muted",
 					"slug": "accent-4"
 				},
 				{
-					"color": "#F7F5F2",
+					"color": "#F4F7FB",
 					"name": "Light Gray",
 					"slug": "accent-5"
 				},
 				{
-					"color": "#E8E3DC",
+					"color": "#DCE4EE",
 					"name": "Border",
 					"slug": "accent-6"
 				}
