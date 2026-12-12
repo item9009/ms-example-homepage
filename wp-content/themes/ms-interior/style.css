@@ -1,0 +1,382 @@
+/*
+Theme Name: MS Interior
+Description: 주거 리모델링·인테리어 업체용 블록 테마. 시공사례 관리(평형·지역·공사비, 공간 유형 필터, 상세 팝업), Contact Form 7 견적 폼, 비포·애프터 비교, 모바일 상담 바를 포함합니다.
+Version: 1.0.0
+Requires at least: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ms-interior
+*/
+
+:root {
+	--oi-ink: #2a2622;
+	--oi-ink-soft: #5d554d;
+	--oi-ink-mute: #8b8178;
+	--oi-line: #e2dbd1;
+	--oi-bg: #f7f4ef;
+	--oi-bg-alt: #efe9e1;
+	--oi-surface: #ffffff;
+	--oi-accent: #9a6b4a;
+	--oi-accent-dark: #7d5438;
+	--oi-accent-soft: #f1e6dc;
+	--oi-dark: #1f1c19;
+	--oi-error: #c4553d;
+	--oi-radius: 14px;
+	--oi-radius-sm: 8px;
+	--oi-shadow: 0 10px 30px rgba(42, 38, 34, .08);
+	--oi-shadow-lg: 0 24px 60px rgba(42, 38, 34, .16);
+	--oi-header-h: 76px;
+	--oi-top: var(--wp-admin--admin-bar--height, 0px);
+	--oi-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--oi-header-h) + var(--oi-top)); }
+body { word-break: keep-all; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--oi-accent); outline-offset: 3px; }
+
+/* 블록 간격 초기화: 그리드 안에서는 흐름 여백을 쓰지 않음 */
+.oi-stats__grid > *, .oi-process > *, .oi-reviews > *, .oi-case-grid > *,
+.oi-features > *, .oi-stat > *, .oi-badge > *, .oi-footer__info > * { margin-block: 0; }
+
+/* ---------- 공통 문구 ---------- */
+.oi-eyebrow { font-family: var(--wp--preset--font-family--pretendard); font-size: 13px !important; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--oi-accent); margin-bottom: 14px !important; }
+.oi-eyebrow a { color: inherit; }
+.oi-title { font-size: clamp(28px, 3.6vw, 42px) !important; }
+.oi-lead { color: var(--oi-ink-soft); font-size: 17px; margin-top: 16px !important; }
+.oi-section-head { margin-bottom: 56px !important; }
+.oi-section-head--center { text-align: center; }
+.oi-section-head--split { align-items: flex-end !important; }
+
+.oi-section { padding-block: 120px !important; }
+.oi-section--tight { padding-block: 64px 120px !important; }
+.oi-section--dark { color: #f3eee8; }
+.oi-section--dark .oi-lead { color: #b9afa5; }
+
+/* ---------- 버튼 ---------- */
+.wp-block-button__link { transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.wp-block-button__link:hover { transform: translateY(-2px); }
+.oi-btn-ghost .wp-block-button__link { border: 1px solid rgba(255, 255, 255, .6) !important; color: #fff !important; background: transparent !important; padding: 13px 25px !important; }
+.oi-btn-ghost .wp-block-button__link:hover { background: #fff !important; color: var(--oi-ink) !important; }
+.oi-btn-line .wp-block-button__link { border: 1px solid var(--oi-ink) !important; color: var(--oi-ink) !important; background: transparent !important; padding: 13px 25px !important; }
+.oi-btn-line .wp-block-button__link:hover { background: var(--oi-ink) !important; color: #fff !important; }
+.oi-btn-sm .wp-block-button__link { padding: 10px 20px !important; font-size: 14px !important; }
+
+.oi-btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border-radius: 999px; background: var(--oi-accent); color: #fff; font-weight: 600; font-size: 15px; border: 1px solid transparent; transition: background-color .2s, color .2s, transform .2s; }
+.oi-btn:hover { background: var(--oi-accent-dark); color: #fff; transform: translateY(-2px); }
+.oi-btn--line { background: transparent; color: var(--oi-ink); border-color: var(--oi-ink); }
+.oi-btn--line:hover { background: var(--oi-ink); }
+
+/* ---------- 헤더 ---------- */
+.oi-header {
+	position: fixed; top: var(--oi-top); left: 0; right: 0; z-index: 100;
+	height: var(--oi-header-h); display: flex; align-items: center;
+	color: var(--oi-ink);
+	background: rgba(247, 244, 239, .94); backdrop-filter: blur(10px);
+	box-shadow: 0 1px 0 var(--oi-line);
+	transition: background-color .3s, box-shadow .3s, color .3s;
+}
+.oi-header__inner { width: 100%; }
+.home .oi-header:not(.is-solid) { background: transparent; backdrop-filter: none; box-shadow: none; color: #fff; }
+.home .oi-header:not(.is-solid) .oi-header__cta .wp-block-button__link { background: #fff; color: var(--oi-ink); }
+.oi-logo { display: flex; align-items: center; gap: 10px; color: inherit; font-family: var(--wp--preset--font-family--serif); font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.oi-logo__mark { width: 30px; height: 30px; flex: none; }
+.oi-logo small { display: block; font-family: var(--wp--preset--font-family--pretendard); font-size: 10px; font-weight: 500; letter-spacing: .24em; opacity: .7; }
+.oi-header__right { gap: 34px !important; }
+.oi-nav { font-size: 15px; font-weight: 500; }
+.oi-nav .wp-block-navigation-item__content { position: relative; padding: 6px 0; }
+.oi-nav .wp-block-navigation-item__content::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; background: currentColor; transition: width .25s; }
+.oi-nav .wp-block-navigation-item__content:hover::after, .oi-nav .current-menu-item > .wp-block-navigation-item__content::after { width: 100%; }
+.oi-nav__mobile-only { display: none !important; }
+.oi-nav .is-menu-open .oi-nav__mobile-only { display: flex !important; }
+.oi-nav .is-menu-open { color: var(--oi-ink); }
+.oi-nav .is-menu-open .wp-block-navigation-item__content { font-size: 20px; padding: 10px 0; }
+.oi-nav .is-menu-open .wp-block-navigation-item__content::after { display: none; }
+
+:where(.editor-styles-wrapper) .oi-header { position: relative; top: 0; }
+
+/* ---------- 히어로 ---------- */
+.oi-hero { position: relative; min-height: 100svh; display: flex !important; flex-direction: column; justify-content: flex-end; color: #fff; overflow: hidden; padding-bottom: 110px !important; }
+.oi-hero::before { content: ""; position: absolute; inset: 0; background: url("assets/images/hero-living.jpg") center / cover no-repeat; transform: scale(1.08); animation: oi-hero-zoom 9s ease-out forwards; }
+.oi-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,17,14,.62) 0%, rgba(20,17,14,.2) 60%, rgba(20,17,14,0) 100%), linear-gradient(180deg, rgba(20,17,14,.4) 0%, rgba(20,17,14,.1) 40%, rgba(20,17,14,.6) 100%); }
+.oi-hero > * { position: relative; z-index: 1; }
+.oi-hero__inner { width: 100%; }
+.oi-hero .oi-eyebrow { color: #e8cfb9; }
+.oi-hero__title { font-size: clamp(36px, 6vw, 72px) !important; font-weight: 600 !important; letter-spacing: -.03em !important; line-height: 1.22 !important; margin-top: 0 !important; }
+.oi-hero__desc { margin-top: 22px !important; font-size: clamp(16px, 1.6vw, 19px); color: rgba(255, 255, 255, .88); max-width: 560px; }
+.oi-hero__actions { margin-top: 36px !important; }
+.oi-js .oi-hero__inner > * { opacity: 0; transform: translateY(28px); animation: oi-fade-up .9s var(--oi-ease) forwards; }
+.oi-js .oi-hero__inner > :nth-child(2) { animation-delay: .15s; }
+.oi-js .oi-hero__inner > :nth-child(3) { animation-delay: .3s; }
+.oi-js .oi-hero__inner > :nth-child(4) { animation-delay: .45s; }
+@keyframes oi-hero-zoom { to { transform: scale(1); } }
+@keyframes oi-fade-up { to { opacity: 1; transform: none; } }
+
+/* ---------- 실적 숫자 ---------- */
+.oi-stats { background: var(--oi-surface); border-bottom: 1px solid var(--oi-line); }
+.oi-stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.oi-stat { padding: 44px 20px; text-align: center; border-left: 1px solid var(--oi-line); }
+.oi-stat:first-child { border-left: 0; }
+.oi-stat__num { font-family: var(--wp--preset--font-family--serif); font-size: clamp(30px, 3.4vw, 44px); font-weight: 700; line-height: 1.3; }
+.oi-stat__num em { font-style: normal; font-size: .55em; color: var(--oi-accent); margin-left: 2px; }
+.oi-stat__label { font-size: 14px; color: var(--oi-ink-mute); }
+
+/* ---------- 회사 소개 ---------- */
+.oi-about__visual { position: relative; }
+.oi-about__img { margin: 0; }
+.oi-about__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--oi-radius); }
+.oi-badge { position: absolute; right: -24px; bottom: 40px; background: var(--oi-surface); padding: 22px 26px; border-radius: var(--oi-radius); box-shadow: var(--oi-shadow-lg); }
+.oi-badge__num { font-family: var(--wp--preset--font-family--serif); font-size: 30px; font-weight: 700; color: var(--oi-accent); line-height: 1.3; }
+.oi-badge__label { font-size: 13px; color: var(--oi-ink-soft); }
+.oi-features { margin-top: 40px !important; display: grid; gap: 28px; }
+.oi-feature { display: grid; grid-template-columns: 52px 1fr; column-gap: 18px; }
+.oi-feature > * { grid-column: 2; margin: 0 !important; }
+.oi-feature::before { content: ""; grid-column: 1; grid-row: 1 / span 2; width: 52px; height: 52px; border-radius: 50%; background: var(--oi-accent-soft) center / 24px no-repeat; }
+.oi-feature--build::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a6b4a' stroke-width='1.8'%3E%3Cpath d='M3 21h18M5 21V8l7-5 7 5v13'/%3E%3Cpath d='M9 21v-6h6v6'/%3E%3C/svg%3E"); }
+.oi-feature--quote::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a6b4a' stroke-width='1.8'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E"); }
+.oi-feature--shield::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a6b4a' stroke-width='1.8'%3E%3Cpath d='M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"); }
+.oi-feature h3 { font-family: var(--wp--preset--font-family--pretendard); font-size: 18px !important; letter-spacing: 0; margin-bottom: 6px !important; }
+.oi-feature p { color: var(--oi-ink-soft); font-size: 15px; }
+
+/* ---------- 시공사례 카드 ---------- */
+.oi-case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.oi-case-card { display: block; width: 100%; padding: 0; border: 0; text-align: left; font: inherit; color: inherit; background: var(--oi-surface); border-radius: var(--oi-radius); overflow: hidden; cursor: pointer; transition: transform .3s, box-shadow .3s, opacity .9s var(--oi-ease); }
+.oi-case-card:hover { transform: translateY(-6px); box-shadow: var(--oi-shadow-lg); }
+.oi-case-card[hidden] { display: none; }
+.oi-case-card__thumb { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--oi-bg-alt); }
+.oi-case-card__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.oi-case-card:hover .oi-case-card__thumb img { transform: scale(1.06); }
+.oi-case-card__tag { position: absolute; left: 14px; top: 14px; background: rgba(255, 255, 255, .92); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+.oi-case-card__body { display: block; padding: 22px 24px 26px; }
+.oi-case-card__title { display: block; font-size: 18px; font-weight: 700; line-height: 1.4; }
+.oi-case-card__meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13px; color: var(--oi-ink-mute); }
+.oi-case-card__meta span + span::before { content: "·"; margin-right: 6px; color: var(--oi-line); }
+.oi-empty { grid-column: 1 / -1; text-align: center; padding: 80px 20px; color: var(--oi-ink-mute); }
+.oi-empty[hidden] { display: none; }
+
+.oi-filters { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.oi-filters__groups { display: grid; gap: 12px; }
+.oi-filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.oi-chip { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--oi-line); background: var(--oi-surface); color: var(--oi-ink); font: inherit; font-size: 14px; cursor: pointer; transition: all .2s; }
+.oi-chip:hover { border-color: var(--oi-ink); }
+.oi-chip[aria-pressed="true"] { background: var(--oi-ink); border-color: var(--oi-ink); color: #fff; }
+.oi-filter-count { font-size: 14px; color: var(--oi-ink-mute); margin: 0; }
+
+/* ---------- 상세 팝업 ---------- */
+.oi-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.oi-modal[hidden] { display: none; }
+.oi-modal__backdrop { position: absolute; inset: 0; background: rgba(20, 17, 14, .7); animation: oi-fade .25s; }
+.oi-modal__panel { position: relative; width: min(1000px, 100%); max-height: calc(100svh - 48px); overflow: auto; display: grid; grid-template-columns: 1.25fr 1fr; background: var(--oi-surface); border-radius: var(--oi-radius); animation: oi-pop .3s var(--oi-ease); }
+.oi-modal__img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+.oi-modal__info { padding: 40px 36px; }
+.oi-modal__title { font-family: var(--wp--preset--font-family--serif); font-size: 26px; margin: 0 0 18px; line-height: 1.35; }
+.oi-modal__desc { color: var(--oi-ink-soft); font-size: 15px; margin: 0; }
+.oi-modal__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.oi-modal__actions [hidden] { display: none; }
+.oi-modal__close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); cursor: pointer; font-size: 22px; line-height: 1; color: var(--oi-ink); }
+@keyframes oi-fade { from { opacity: 0; } }
+@keyframes oi-pop { from { opacity: 0; transform: translateY(20px) scale(.98); } }
+
+.oi-spec { margin: 24px 0; border-top: 1px solid var(--oi-line); }
+.oi-spec div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--oi-line); font-size: 14px; }
+.oi-spec dt { color: var(--oi-ink-mute); flex: none; }
+.oi-spec dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* ---------- 시공사례 상세 페이지 ---------- */
+.oi-case-detail__img img { border-radius: var(--oi-radius); }
+.oi-case-detail__content { margin-top: 40px !important; font-size: 17px; color: var(--oi-ink-soft); }
+.oi-case-detail__aside { position: sticky; top: calc(var(--oi-header-h) + var(--oi-top) + 24px); align-self: flex-start; background: var(--oi-surface); border-radius: var(--oi-radius); padding: 32px 28px; box-shadow: var(--oi-shadow); }
+.oi-case-detail__heading { font-size: 20px !important; }
+.oi-case-detail__aside .oi-spec { margin-top: 12px; }
+.oi-case-detail__aside .wp-block-buttons { gap: 10px; }
+
+/* ---------- 비포·애프터 ---------- */
+.oi-ba { position: relative; aspect-ratio: 4 / 3; border-radius: var(--oi-radius); overflow: hidden; user-select: none; touch-action: pan-y; --pos: 50%; }
+.oi-ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.oi-ba__before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); filter: grayscale(.85) brightness(.72) contrast(.85) sepia(.25); }
+.oi-ba__label { position: absolute; top: 18px; z-index: 2; font-size: 12px; font-weight: 700; letter-spacing: .14em; background: rgba(0, 0, 0, .55); color: #fff; padding: 6px 12px; border-radius: 999px; }
+.oi-ba__label--before { left: 18px; }
+.oi-ba__label--after { right: 18px; }
+.oi-ba__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; transform: translateX(-1px); z-index: 2; pointer-events: none; }
+.oi-ba__handle::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--oi-ink); display: grid; place-items: center; font-size: 18px; font-weight: 700; letter-spacing: 4px; box-shadow: var(--oi-shadow); }
+.oi-ba input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3; }
+.oi-points { list-style: none; padding: 0; margin-top: 32px !important; display: grid; gap: 14px; }
+.oi-points li { display: flex; gap: 12px; color: #d7cec5; }
+.oi-points li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 10px; border-radius: 50%; background: var(--oi-accent); }
+.oi-note { font-size: 12px; color: var(--oi-ink-mute); margin-top: 14px !important; }
+
+/* ---------- 진행 과정 ---------- */
+.oi-process { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; counter-reset: oi-step; }
+.oi-step { background: var(--oi-surface); border-radius: var(--oi-radius); padding: 28px 22px; counter-increment: oi-step; }
+.oi-step::before { content: counter(oi-step, decimal-leading-zero); display: block; font-family: var(--wp--preset--font-family--serif); font-size: 30px; color: var(--oi-accent); margin-bottom: 16px; line-height: 1.2; }
+.oi-step > * { margin: 0 !important; }
+.oi-step h3 { font-family: var(--wp--preset--font-family--pretendard); font-size: 17px !important; letter-spacing: 0; margin-bottom: 8px !important; }
+.oi-step p { font-size: 14px; color: var(--oi-ink-soft); }
+.oi-step .oi-step__tag { display: inline-block; margin-top: 12px !important; font-size: 12px; color: var(--oi-accent); background: var(--oi-accent-soft); padding: 3px 10px; border-radius: 999px; }
+
+/* ---------- 후기 ---------- */
+.oi-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.oi-review { display: flex; flex-direction: column; background: var(--oi-surface); border: 1px solid var(--oi-line); border-radius: var(--oi-radius); padding: 34px 30px; }
+.oi-review > * { margin: 0 !important; }
+.oi-review__stars { color: #d09a4e; letter-spacing: 3px; font-size: 15px; }
+.oi-review__text { margin: 16px 0 24px !important; flex: 1; }
+.oi-review__who { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--oi-ink-mute); border-top: 1px solid var(--oi-line); padding-top: 16px; }
+.oi-review__who strong { color: var(--oi-ink); font-weight: 600; }
+
+/* ---------- 자주 묻는 질문 ---------- */
+.oi-faq { border-top: 1px solid var(--oi-line); }
+.oi-faq > * { margin: 0 !important; }
+.oi-faq .wp-block-details { border-bottom: 1px solid var(--oi-line); }
+.oi-faq summary { list-style: none; cursor: pointer; padding: 24px 44px 24px 4px; font-size: 17px; font-weight: 600; position: relative; }
+.oi-faq summary::-webkit-details-marker { display: none; }
+.oi-faq summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 300; color: var(--oi-accent); transition: transform .25s; }
+.oi-faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.oi-faq details p { padding: 0 4px 26px; margin: 0; color: var(--oi-ink-soft); }
+
+/* ---------- 견적 유도 배너 ---------- */
+.oi-cta { position: relative; overflow: hidden; color: #fff; padding-block: 110px !important; }
+.oi-cta::before { content: ""; position: absolute; inset: 0; background: url("assets/images/dining-oak.jpg") center / cover no-repeat; }
+.oi-cta--alt::before { background-image: url("assets/images/living-wood.jpg"); }
+.oi-cta::after { content: ""; position: absolute; inset: 0; background: rgba(25, 21, 18, .68); }
+.oi-cta > * { position: relative; z-index: 1; }
+.oi-cta h2 { font-size: clamp(28px, 4vw, 44px) !important; }
+.oi-cta p { margin: 18px auto 34px !important; color: rgba(255, 255, 255, .85); max-width: 520px; }
+
+/* ---------- 서브 페이지 머리 ---------- */
+.oi-page-hero { padding-top: calc(var(--oi-header-h) + 80px) !important; padding-bottom: 70px !important; }
+.oi-page-hero__title { font-size: clamp(32px, 4.4vw, 52px) !important; letter-spacing: -.03em !important; margin-top: 0 !important; }
+.oi-breadcrumb { font-size: 13px; color: var(--oi-ink-mute); margin-bottom: 18px !important; }
+.oi-breadcrumb a:hover { color: var(--oi-ink); }
+
+/* ---------- 견적 폼 (Contact Form 7) ---------- */
+.oi-form-card { background: var(--oi-surface); border-radius: var(--oi-radius); padding: 48px !important; box-shadow: var(--oi-shadow); }
+.oi-form__step + .oi-form__step { margin-top: 44px; padding-top: 40px; border-top: 1px solid var(--oi-line); }
+.oi-form__heading { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; font-family: var(--wp--preset--font-family--pretendard); font-size: 19px; letter-spacing: 0; }
+.oi-form__heading span { width: 28px; height: 28px; border-radius: 50%; background: var(--oi-ink); color: #fff; font-size: 13px; display: grid; place-items: center; }
+.oi-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.oi-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.oi-field--full { grid-column: 1 / -1; }
+.oi-label { font-size: 14px; font-weight: 600; }
+.oi-req { color: var(--oi-accent); margin-left: 2px; }
+.oi-hint { font-size: 12px; color: var(--oi-ink-mute); }
+.oi-form .wpcf7-form-control-wrap { display: block; }
+.oi-form input, .oi-form select, .oi-form textarea { box-sizing: border-box; max-width: 100%; }
+.oi-form input[type="text"], .oi-form input[type="tel"], .oi-form input[type="email"], .oi-form input[type="date"], .oi-form input[type="number"], .oi-form select, .oi-form textarea {
+	width: 100%; padding: 13px 15px; border: 1px solid var(--oi-line); border-radius: var(--oi-radius-sm); background: #fcfbf9; font: inherit; font-size: 15px; color: var(--oi-ink); transition: border-color .2s, box-shadow .2s;
+}
+.oi-form textarea { min-height: 130px; resize: vertical; }
+.oi-form input:focus, .oi-form select:focus, .oi-form textarea:focus { outline: none; border-color: var(--oi-accent); box-shadow: 0 0 0 3px var(--oi-accent-soft); background: #fff; }
+.oi-form .wpcf7-not-valid { border-color: var(--oi-error) !important; }
+.oi-form .wpcf7-not-valid-tip { font-size: 12px; color: var(--oi-error); margin-top: 6px; }
+.oi-choices .wpcf7-checkbox, .oi-choices .wpcf7-radio { display: flex; flex-wrap: wrap; gap: 8px; }
+.oi-choices .wpcf7-list-item { margin: 0; }
+.oi-choices label { position: relative; display: block; cursor: pointer; }
+.oi-choices input { position: absolute; opacity: 0; pointer-events: none; }
+.oi-choices .wpcf7-list-item-label { display: inline-block; padding: 10px 16px; border: 1px solid var(--oi-line); border-radius: var(--oi-radius-sm); background: #fcfbf9; font-size: 14px; transition: all .2s; }
+.oi-choices input:checked + .wpcf7-list-item-label { background: var(--oi-accent-soft); border-color: var(--oi-accent); color: var(--oi-accent-dark); font-weight: 600; }
+.oi-choices input:focus-visible + .wpcf7-list-item-label { outline: 2px solid var(--oi-accent); outline-offset: 2px; }
+.oi-agree .wpcf7-list-item { margin: 0; }
+.oi-agree label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--oi-ink-soft); cursor: pointer; }
+.oi-agree input { margin-top: 5px; width: 16px; height: 16px; accent-color: var(--oi-accent); }
+.oi-agree-box { margin: 10px 0 0; background: var(--oi-bg); border-radius: var(--oi-radius-sm); padding: 14px 16px; font-size: 12px; color: var(--oi-ink-mute); }
+.oi-form__submit { margin-top: 36px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.oi-form__submit small { font-size: 13px; color: var(--oi-ink-mute); }
+.oi-form .wpcf7-submit { min-width: 200px; padding: 14px 26px; border: 0; border-radius: 999px; background: var(--oi-accent); color: #fff; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; transition: background-color .2s, transform .2s; }
+.oi-form .wpcf7-submit:hover { background: var(--oi-accent-dark); transform: translateY(-2px); }
+.oi-form .wpcf7-submit:disabled { opacity: .6; cursor: wait; }
+.oi-hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+.oi-estimate .wpcf7-response-output { margin: 24px 0 0 !important; padding: 14px 18px !important; border: 1px solid var(--oi-line) !important; border-radius: var(--oi-radius-sm); background: var(--oi-bg); font-size: 14px; }
+.oi-estimate.invalid .wpcf7-response-output, .oi-estimate.unaccepted .wpcf7-response-output, .oi-estimate.failed .wpcf7-response-output, .oi-estimate.spam .wpcf7-response-output { border-color: var(--oi-error) !important; color: var(--oi-error); background: #fbefec; }
+.oi-estimate.sent .oi-form { display: none; }
+.oi-estimate.sent .wpcf7-response-output { margin: 0 !important; padding: 140px 20px 60px !important; border: 0 !important; text-align: center; font-size: 17px; position: relative; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='36' fill='%23f1e6dc'/%3E%3Cpath d='m24 37 8 8 16-17' fill='none' stroke='%239a6b4a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") top 40px center / 72px no-repeat; }
+.oi-form-notice { padding: 40px 10px; text-align: center; color: var(--oi-ink-soft); }
+
+.oi-side-card { position: sticky; top: calc(var(--oi-header-h) + var(--oi-top) + 24px); align-self: flex-start; background: var(--oi-dark); color: #eee6de; border-radius: var(--oi-radius); padding: 36px 32px !important; }
+.oi-side-card > * { margin-block: 0 !important; }
+.oi-side-card__title { font-size: 22px !important; color: #fff; }
+.oi-side-card__tel { margin-top: 18px !important; font-family: var(--wp--preset--font-family--serif); font-size: 30px; color: #fff; }
+.oi-side-card__hours { font-size: 13px; color: #a99f95; }
+.oi-side-card__list { list-style: none; padding: 24px 0 0; margin-top: 28px !important; border-top: 1px solid rgba(255, 255, 255, .12); display: grid; gap: 16px; font-size: 14px; }
+.oi-side-card__list li { display: flex; gap: 10px; }
+.oi-side-card__list li::before { content: "✓"; color: var(--oi-accent); font-weight: 700; }
+.oi-side-card__kakao { margin-top: 28px !important; }
+.oi-side-card__kakao .wp-block-button__link { background: #fee500 !important; color: #191600 !important; }
+
+/* ---------- 푸터 ---------- */
+.oi-footer { color: #a99f95; padding-block: 70px 110px !important; font-size: 14px; }
+.oi-footer a { color: inherit; }
+.oi-footer__top { padding-bottom: 36px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.oi-footer .oi-logo { color: #fff; }
+.oi-footer__nav { display: flex; flex-wrap: wrap; gap: 28px; color: #d9d0c6; margin: 0; }
+.oi-footer__nav a:hover { color: #fff; }
+.oi-footer__info { margin-top: 30px !important; line-height: 1.8; }
+.oi-footer__info > p:not(.oi-footer__note):not(.oi-footer__copy) { white-space: pre-wrap; }
+.oi-footer__note { margin-top: 24px !important; padding: 14px 18px; border: 1px dashed rgba(255, 255, 255, .2); border-radius: var(--oi-radius-sm); font-size: 13px; color: #c9bfb5; white-space: normal; }
+.oi-footer__copy { margin-top: 20px !important; font-size: 12px; opacity: .7; }
+
+/* ---------- 플로팅 버튼 / 모바일 하단 바 ---------- */
+.oi-float { position: fixed; right: 24px; bottom: 24px; z-index: 90; display: flex; flex-direction: column; gap: 10px; }
+.oi-float__btn { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; box-shadow: var(--oi-shadow-lg); font-size: 11px; font-weight: 700; transition: transform .2s, opacity .3s; }
+.oi-float__btn:hover { transform: translateY(-3px); }
+.oi-float__btn svg { width: 26px; height: 26px; }
+.oi-float__kakao { background: #fee500; color: #191600 !important; }
+.oi-float__top { border: 0; cursor: pointer; background: var(--oi-surface); color: var(--oi-ink); opacity: 0; pointer-events: none; }
+.oi-float__top.is-visible { opacity: 1; pointer-events: auto; }
+.oi-mobile-bar { display: none; }
+
+/* ---------- 스크롤 등장 ---------- */
+.oi-js .oi-reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--oi-ease), transform .9s var(--oi-ease); transition-delay: var(--d, 0s); }
+.oi-js .oi-reveal.is-in { opacity: 1; transform: none; }
+.oi-js .oi-case-card.oi-reveal.is-in:hover { transform: translateY(-6px); transition-delay: 0s; }
+.oi-process .oi-step:nth-child(2) { --d: .06s; } .oi-process .oi-step:nth-child(3) { --d: .12s; }
+.oi-process .oi-step:nth-child(4) { --d: .18s; } .oi-process .oi-step:nth-child(5) { --d: .24s; }
+.oi-process .oi-step:nth-child(6) { --d: .3s; }
+.oi-reviews .oi-review:nth-child(2) { --d: .08s; } .oi-reviews .oi-review:nth-child(3) { --d: .16s; }
+.oi-about > .oi-reveal + .oi-reveal, .oi-ba-wrap > .oi-reveal + .oi-reveal { --d: .12s; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1080px) {
+	.oi-process { grid-template-columns: repeat(3, 1fr); }
+	.oi-contact { flex-wrap: wrap !important; }
+	.oi-contact > .wp-block-column { flex-basis: 100% !important; }
+	.oi-side-card { position: static; }
+}
+@media (max-width: 900px) {
+	:root { --oi-header-h: 64px; }
+	.oi-section { padding-block: 84px !important; }
+	.oi-section--tight { padding-block: 48px 84px !important; }
+	.oi-badge { right: 16px; }
+	.oi-case-grid, .oi-reviews { grid-template-columns: 1fr 1fr; }
+	.oi-stats__grid { grid-template-columns: 1fr 1fr; }
+	.oi-stat:nth-child(3) { border-left: 0; }
+	.oi-stat:nth-child(n+3) { border-top: 1px solid var(--oi-line); }
+	.oi-modal__panel { grid-template-columns: 1fr; }
+	.oi-modal__img { min-height: 0; aspect-ratio: 4 / 3; height: auto; }
+	.oi-case-detail__aside { position: static; }
+	.oi-float { display: none; }
+	.oi-mobile-bar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; inset: auto 0 0; z-index: 90; background: var(--oi-surface); border-top: 1px solid var(--oi-line); padding-bottom: env(safe-area-inset-bottom); }
+	.oi-mobile-bar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 0 9px; font-size: 12px; font-weight: 600; color: var(--oi-ink); }
+	.oi-mobile-bar svg { width: 22px; height: 22px; }
+	.oi-mobile-bar__kakao { background: #fee500; color: #191600 !important; }
+	.oi-mobile-bar__primary { background: var(--oi-accent); color: #fff !important; }
+	body { padding-bottom: 64px; }
+}
+@media (max-width: 781px) {
+	.oi-about, .oi-ba-wrap { gap: 48px !important; }
+}
+@media (max-width: 640px) {
+	.oi-header__cta { display: none !important; }
+	.oi-case-grid, .oi-reviews, .oi-process, .oi-fields { grid-template-columns: 1fr; }
+	.oi-form-card { padding: 30px 22px !important; }
+	.oi-hero { padding-bottom: 80px !important; }
+	.oi-filters { flex-direction: column; align-items: flex-start; gap: 14px; }
+	.oi-modal { padding: 0; align-items: flex-end; }
+	.oi-modal__panel { max-height: 92svh; border-radius: var(--oi-radius) var(--oi-radius) 0 0; }
+	.oi-modal__info { padding: 28px 22px 36px; }
+	.oi-review__who { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+	.oi-js .oi-reveal, .oi-js .oi-hero__inner > * { opacity: 1; transform: none; }
+}

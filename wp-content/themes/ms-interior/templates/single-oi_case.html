@@ -1,0 +1,51 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"},"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group" style="margin-top:0">
+<!-- wp:group {"align":"full","className":"oi-page-hero","backgroundColor":"accent-5","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull oi-page-hero has-accent-5-background-color has-background"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"oi-breadcrumb"} -->
+<p class="oi-breadcrumb"><a href="/">홈</a> / <a href="/portfolio/">시공사례</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:post-terms {"term":"oi_case_type","className":"oi-eyebrow"} /-->
+
+<!-- wp:post-title {"level":1,"className":"oi-page-hero__title"} /-->
+
+<!-- wp:post-excerpt {"className":"oi-lead"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"oi-section oi-section--tight","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull oi-section oi-section--tight"><!-- wp:columns {"align":"wide","className":"oi-case-detail","style":{"spacing":{"blockGap":{"left":"56px"}}}} -->
+<div class="wp-block-columns alignwide oi-case-detail"><!-- wp:column {"width":"62%"} -->
+<div class="wp-block-column" style="flex-basis:62%"><!-- wp:post-featured-image {"aspectRatio":"4/3","className":"oi-case-detail__img"} /-->
+
+<!-- wp:post-content {"layout":{"type":"default"},"className":"oi-case-detail__content"} /--></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"className":"oi-case-detail__aside"} -->
+<div class="wp-block-column oi-case-detail__aside"><!-- wp:heading {"level":2,"className":"oi-case-detail__heading"} -->
+<h2 class="wp-block-heading oi-case-detail__heading">시공 정보</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+[oi_case_spec]
+<!-- /wp:html -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"width":100} -->
+<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button" href="/contact/">이런 스타일로 견적 받기</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"width":100,"className":"is-style-outline oi-btn-line"} -->
+<div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-outline oi-btn-line"><a class="wp-block-button__link wp-element-button" href="/portfolio/">다른 사례 보기</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
