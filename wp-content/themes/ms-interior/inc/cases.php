@@ -430,10 +430,6 @@ function oi_import_theme_image( $file, $title ) {
 }
 
 /**
- * Registers the sample cases (with their photos in the media library).
- * Runs when the theme is switched on, not in the theme preview.
- */
-/**
  * Creates the (empty) pages the page-{slug}.html templates belong to, once.
  * Also runs in the theme preview, so its menu links do not lead to a 404.
  */
@@ -462,21 +458,61 @@ function oi_ensure_pages() {
 }
 add_action( 'init', 'oi_ensure_pages' );
 
-function oi_setup_content() {
-	oi_register_cases();
-	oi_ensure_pages();
+/**
+ * Registers the bundled sample cases a few at a time.
+ *
+ * Each photo is resized into several image sizes, which is slow on a cold or
+ * modest server, so this never runs all at once while the theme is switched
+ * on. The admin notice below calls it again and again until every case is in.
+ * Cases stay drafts while this runs, and are published together at the end, so
+ * the site never shows a half-finished list (it keeps showing the bundled
+ * samples until then).
+ *
+ * @param float $budget Seconds to keep starting new cases before stopping.
+ * @return array{done:bool,busy:bool,total:int,count:int}
+ */
+function oi_seed_step( $budget = 6.0 ) {
+	$cases = oi_demo_cases();
+	$total = count( $cases );
+	$state = array( 'done' => false, 'busy' => false, 'total' => $total, 'count' => 0 );
 
-	if ( ! get_option( 'oi_cases_seeded' ) ) {
-		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
-		foreach ( oi_demo_cases() as $i => $c ) {
-			$name = 'case-' . sprintf( '%02d', $i + 1 );
-			if ( get_page_by_path( $name, OBJECT, 'oi_case' ) ) {
-				continue;
-			}
+	if ( get_option( 'oi_cases_seeded' ) ) {
+		$state['done']  = true;
+		$state['count'] = $total;
+		return $state;
+	}
+	if ( get_transient( 'oi_seed_lock' ) ) {
+		$state['busy'] = true; // Another request is working on it.
+		return $state;
+	}
+	set_transient( 'oi_seed_lock', 1, 45 );
+	@set_time_limit( 60 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+
+	global $wpdb;
+	$done_ids = array(); // case index => post id, for the cases that are complete.
+	$started  = microtime( true );
+	foreach ( $cases as $i => $c ) {
+		$name = 'case-' . sprintf( '%02d', $i + 1 );
+		// 직접 조회: WP_Query는 로그인하지 않았거나 작성자가 다르면 초안을 name으로 찾지 못한다.
+		$id = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'oi_case' AND post_name = %s AND post_status NOT IN ( 'trash', 'auto-draft' ) ORDER BY ID LIMIT 1",
+				$name
+			)
+		);
+		if ( $id && get_post_meta( $id, '_oi_seed_ok', true ) ) {
+			$done_ids[ $i ] = $id; // Finished in an earlier step.
+			continue;
+		}
+		if ( microtime( true ) - $started >= $budget ) {
+			break;
+		}
+
+		if ( ! $id ) {
 			$id = wp_insert_post(
 				array(
 					'post_type'    => 'oi_case',
-					'post_status'  => 'publish',
+					'post_status'  => 'draft',
 					'post_name'    => $name,
 					'post_title'   => $c['title'],
 					'post_excerpt' => $c['desc'],
@@ -487,22 +523,128 @@ function oi_setup_content() {
 			if ( ! $id || is_wp_error( $id ) ) {
 				continue;
 			}
-			wp_set_object_terms( $id, $c['type'], 'oi_case_type' );
-			update_post_meta( $id, '_oi_size', (int) $c['size'] );
-			update_post_meta( $id, '_oi_region', $c['region'] );
-			update_post_meta( $id, '_oi_style', $c['style'] );
-			update_post_meta( $id, '_oi_period', $c['period'] );
-			update_post_meta( $id, '_oi_budget', $c['budget'] );
-			update_post_meta( $id, '_oi_scope', $c['scope'] );
-			update_post_meta( $id, '_oi_featured', $c['featured'] ? '1' : '' );
-			$thumb = oi_import_theme_image( $c['image'], $c['title'] );
-			if ( $thumb ) {
-				set_post_thumbnail( $id, $thumb );
+		}
+		wp_set_object_terms( $id, $c['type'], 'oi_case_type' );
+		update_post_meta( $id, '_oi_size', (int) $c['size'] );
+		update_post_meta( $id, '_oi_region', $c['region'] );
+		update_post_meta( $id, '_oi_style', $c['style'] );
+		update_post_meta( $id, '_oi_period', $c['period'] );
+		update_post_meta( $id, '_oi_budget', $c['budget'] );
+		update_post_meta( $id, '_oi_scope', $c['scope'] );
+		update_post_meta( $id, '_oi_featured', $c['featured'] ? '1' : '' );
+
+		$thumb = oi_import_theme_image( $c['image'], $c['title'] );
+		if ( $thumb ) {
+			set_post_thumbnail( $id, $thumb );
+		}
+		// A photo that cannot be imported is retried, but not forever.
+		$tries = (int) get_post_meta( $id, '_oi_seed_tries', true ) + 1;
+		update_post_meta( $id, '_oi_seed_tries', $tries );
+		if ( $thumb || $tries >= 3 ) {
+			update_post_meta( $id, '_oi_seed_ok', '1' );
+			$done_ids[ $i ] = $id;
+		}
+	}
+	delete_transient( 'oi_seed_lock' );
+
+	$state['count'] = count( $done_ids );
+
+	if ( $state['count'] >= $total ) { // Every one of the cases is complete: publish them together.
+		foreach ( $done_ids as $post_id ) {
+			if ( 'draft' === get_post_status( $post_id ) ) {
+				wp_update_post( array( 'ID' => $post_id, 'post_status' => 'publish' ) );
 			}
 		}
 		update_option( 'oi_cases_seeded', 1 );
+		delete_option( 'oi_seed_pending' );
+		flush_rewrite_rules();
+		$state['done'] = true;
 	}
+	return $state;
+}
 
+/**
+ * Admin AJAX: one more step of the sample registration.
+ */
+function oi_ajax_seed() {
+	check_ajax_referer( 'oi_seed', 'nonce' );
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_send_json_error( null, 403 );
+	}
+	wp_send_json_success( oi_seed_step() );
+}
+add_action( 'wp_ajax_oi_seed', 'oi_ajax_seed' );
+
+/**
+ * Progress notice that drives the registration while an admin screen is open.
+ */
+function oi_seed_notice() {
+	if ( ! get_option( 'oi_seed_pending' ) || get_option( 'oi_cases_seeded' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$total = count( oi_demo_cases() );
+	$data  = array(
+		'ajax'  => admin_url( 'admin-ajax.php' ),
+		'nonce' => wp_create_nonce( 'oi_seed' ),
+		'total' => $total,
+	);
+	?>
+	<div class="notice notice-info" id="oi-seed">
+		<p><strong>MS Interior</strong> 샘플 시공사례를 등록하는 중이에요. <span class="oi-seed__text">준비 중…</span><br>
+		<small>사진을 한 장씩 처리해서 1~2분쯤 걸릴 수 있어요. 이 화면을 열어 둔 채로 기다려 주세요. 닫아도 다음에 관리자 화면을 열면 이어서 진행돼요.</small></p>
+		<p><progress max="<?php echo (int) $total; ?>" value="0" style="width:100%;max-width:420px"></progress></p>
+	</div>
+	<script>
+	( function ( cfg ) {
+		var box = document.getElementById( 'oi-seed' ), txt = box.querySelector( '.oi-seed__text' ), bar = box.querySelector( 'progress' ), fails = 0;
+		function step() {
+			var fd = new FormData();
+			fd.append( 'action', 'oi_seed' );
+			fd.append( 'nonce', cfg.nonce );
+			fetch( cfg.ajax, { method: 'POST', body: fd, credentials: 'same-origin' } )
+				.then( function ( r ) { if ( ! r.ok ) throw new Error( r.status ); return r.json(); } )
+				.then( function ( j ) {
+					if ( ! j.success ) throw new Error( 'fail' );
+					fails = 0;
+					var d = j.data;
+					bar.value = d.count;
+					txt.textContent = d.count + ' / ' + d.total + '건';
+					if ( d.done ) {
+						txt.textContent = '완료! 시공사례 ' + d.total + '건이 등록됐어요.';
+						box.className = 'notice notice-success';
+						setTimeout( function () { location.reload(); }, 1500 );
+					} else {
+						setTimeout( step, d.busy ? 3000 : 300 );
+					}
+				} )
+				.catch( function () {
+					fails++;
+					if ( fails >= 6 ) {
+						txt.textContent = '중단됐어요. 화면을 새로고침하면 이어서 진행해요.';
+						box.className = 'notice notice-warning';
+						return;
+					}
+					txt.textContent = '응답이 늦어요. 다시 시도하는 중… (' + fails + '/6)';
+					setTimeout( step, 3000 * fails );
+				} );
+		}
+		step();
+	} )( <?php echo wp_json_encode( $data ); ?> );
+	</script>
+	<?php
+}
+add_action( 'admin_notices', 'oi_seed_notice' );
+
+/**
+ * Runs when the theme is switched on (not in the theme preview). Only quick
+ * work happens here; the sample cases are registered by oi_seed_step().
+ */
+function oi_setup_content() {
+	oi_register_cases();
+	oi_ensure_pages();
+	if ( ! get_option( 'oi_cases_seeded' ) ) {
+		update_option( 'oi_seed_pending', 1, false );
+	}
 	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'oi_setup_content' );
