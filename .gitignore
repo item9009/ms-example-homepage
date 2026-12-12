@@ -16,3 +16,8 @@ Thumbs.db
 
 # 불필요한 플러그인 (WP Mail SMTP 설치 시 딸려옴)
 wp-content/plugins/wpforms-lite/
+
+# Claude가 작업할 때 쓰고 참고하는 파일 (README는 예외로 커밋 가능)
+CLAUDE.md
+docs/
+.claude/
